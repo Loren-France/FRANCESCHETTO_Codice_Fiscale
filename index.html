@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esercizio codice fiscale</title>
+    <link rel="stylesheet" href="Style/style.css">
+    <script src="Script/script.js"></script>
+</head>
+<body>
+    <main>
+    <h1>Calcolatore codice fiscale</h1>
+    <p>Programma che calcola il codice fiscale dell'utente dati una serie di parametri richiesti</p>
+    <br>
+    <label>Inserire il proprio cognome: </label>
+    <input type="text" id="cognome" placeholder="Es.: Rossi">
+    <br><br>
+    <label>Inserire il proprio nome: </label>
+    <input type="text" id="nome" placeholder="Es.: Luca">
+    <br><br>
+    <label>Inserire il proprio sesso:</label>
+    <select id="sesso">
+        <option value="-">--</option>
+        <option value="F">F</option>
+        <option value="M">M</option>
+    </select>
+    <br><br>
+    <label>Inserire il luogo di nascita: </label>
+    <br><br>
+    <input type="file" id="lista-luoghi" value="Mettere qui il file:" onchange="CodiceComune(this)">
+    <br><br>
+    <input type="text" id="provincia" maxlenght="2">
+    <br><br>
+    <label>Inserire la data di nascita: </label>
+    <input type="date" id="data">
+    <br><br>
+    <button onclick="calcola()">Calcola il codice fiscale</button>
+    <br><br>
+    <div id="output"></div>
+    </main>
+</body>
+</html>
