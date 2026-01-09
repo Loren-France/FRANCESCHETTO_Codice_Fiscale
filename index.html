@@ -25,18 +25,20 @@
         <option value="M">M</option>
     </select>
     <br><br>
-    <label>Inserire il luogo di nascita: </label>
+    <label>Inserire il file con le liste dei comuni: </label>
     <br><br>
     <input type="file" id="lista-luoghi" value="Mettere qui il file:" onchange="CodiceComune(this)">
     <br><br>
-    <input type="text" id="provincia" maxlenght="2">
+    <label>Inserire il comune di nascita: </label>
+    <br><br>
+    <input type="text" id="comune" placeholder="Es.: Roma">
     <br><br>
     <label>Inserire la data di nascita: </label>
     <input type="date" id="data">
     <br><br>
     <button onclick="calcola()">Calcola il codice fiscale</button>
     <br><br>
-    <div id="output"></div>
+    <div id="output">Codice fiscale calcolato: </div>
     </main>
 </body>
 </html>

@@ -1,18 +1,20 @@
+let fiscalcode="";
 function calcola() {
+fiscalcode="";
+document.getElementById("output").innerHTML = "Codice fiscale calcolato: ";
 let conom = document.getElementById("cognome").value;
 let nom = document.getElementById("nome").value;
 let s = document.getElementById("sesso").value;
-let prov = document.getElementById("provincia").value;
 let data = document.getElementById("data").value;
-let output="Ecco il codice fiscale calcolato: ";
 
-output+=cognome(conom);
-output+=nome(nom);
-output+=giornomeseanno(data,s);
-output+=codiceComune(prov);
-output+=cifracontrollo(output);
-
-document.getElementById("output").innerHTML = output;
+console.log(fiscalcode);
+fiscalcode+=cognome(conom);
+console.log(fiscalcode);
+fiscalcode+=nome(nom);
+console.log(fiscalcode);
+fiscalcode+=giornomeseanno(data,s);
+console.log(fiscalcode);
+CodiceComune(document.getElementById("lista-luoghi"));
 }
 
 function cognome(conom) {//funzione per prendere le prime 3 consonanti del cognome
@@ -33,6 +35,7 @@ let c=0;
         else {
         }
     }
+
     return output1;
 }
 
@@ -133,284 +136,175 @@ else if (s=="M") {
 else{
     output3="Errore, macato inserimento del sesso della persona, reinserire"
 }
-
 return output3;
 } 
 
-function codiceComune() {
-let output4="";
+function CodiceComune(input) {
+let immesso=document.getElementById("comune").value;
+let inputfile = input.files[0];
 
+if (inputfile) {
+let reader = new FileReader();
 
-    return output4;
+    reader.readAsText(inputfile);
+  
+    reader.onload = function() {
+        let comune=reader.result;
+        let trovato=false;
+
+        if (comune.includes(immesso.toUpperCase())) {
+            let righe = comune.split("\n");
+            for (let i = 0; i < righe.length; i++) {
+                let parti = righe[i].split(";");
+                let nomeComune = parti[0].toUpperCase();
+
+                if (nomeComune == immesso.toUpperCase()) {
+                    let codice = parti[1].trim();
+                    fiscalcode+=codice;
+                    trovato=true;
+                    break;
+                }
+            }
+        } else {
+            document.getElementById("output").innerHTML="Errore, comune non trovato nella lista";
+            return;
+        }
+        if (!trovato) {
+            document.getElementById("output").innerHTML = "Codice fiscale calcolato: ";
+        }
+        else {
+        fiscalcode+=cifracontrollo(fiscalcode);
+        console.log(cifracontrollo(fiscalcode));
+        document.getElementById("output").innerHTML = "Codice fiscale calcolato: " + fiscalcode;
+        }
+    };
+    return;
+}
 }
 
-function cifracontrollo(output) {
-let output5="";
-let temp=0;
-let somma=0;
-let resto=0;
+function cifracontrollo(fiscalcode) {
+    let temp = 0;
+    let somma = 0;
 
-for (let j=0;j<output.length;j++) {
-    if (j%2==1) {
-        switch (output[j]) {
-            case "A":
-                temp=0;
-            break;
+    for (let j = 0; j < fiscalcode.length; j++) {
+        let ch = fiscalcode[j];
 
-            case "B":
-                temp=1;
-            break;
+        if (j % 2 == 0) {
+            switch (ch) {
+                case "0": temp = 1; break;
+                case "1": temp = 0; break;
+                case "2": temp = 5; break;
+                case "3": temp = 7; break;
+                case "4": temp = 9; break;
+                case "5": temp = 13; break;
+                case "6": temp = 15; break;
+                case "7": temp = 17; break;
+                case "8": temp = 19; break;
+                case "9": temp = 21; break;
 
-            case "C":
-                temp=2;
-            break;
+                case "A": temp = 1; break;
+                case "B": temp = 0; break;
+                case "C": temp = 5; break;
+                case "D": temp = 7; break;
+                case "E": temp = 9; break;
+                case "F": temp = 13; break;
+                case "G": temp = 15; break;
+                case "H": temp = 17; break;
+                case "I": temp = 19; break;
+                case "J": temp = 21; break;
+                case "K": temp = 2; break;
+                case "L": temp = 4; break;
+                case "M": temp = 18; break;
+                case "N": temp = 20; break;
+                case "O": temp = 11; break;
+                case "P": temp = 3; break;
+                case "Q": temp = 6; break;
+                case "R": temp = 8; break;
+                case "S": temp = 12; break;
+                case "T": temp = 14; break;
+                case "U": temp = 16; break;
+                case "V": temp = 10; break;
+                case "W": temp = 22; break;
+                case "X": temp = 25; break;
+                case "Y": temp = 24; break;
+                case "Z": temp = 23; break;
+                default:  temp = 0; break;
+            }
+        } else {
+            switch (ch) {
+                case "0": temp = 0; break;
+                case "1": temp = 1; break;
+                case "2": temp = 2; break;
+                case "3": temp = 3; break;
+                case "4": temp = 4; break;
+                case "5": temp = 5; break;
+                case "6": temp = 6; break;
+                case "7": temp = 7; break;
+                case "8": temp = 8; break;
+                case "9": temp = 9; break;
 
-            case "D":
-                temp=3;
-            break;
-
-            case "E":
-                temp=4;
-            break;
-
-            case "F":
-                temp=5;
-            break;
-
-            case "G":
-                temp=6;
-            break;
-
-            case "H":
-                temp=7;
-            break;
-
-            case "I":
-                temp=8;
-            break;
-
-            case "J":
-                temp=9;
-            break;
-
-            case "K":
-                temp=10;
-            break;
-
-            case "L":
-                temp=11;
-            break;
-
-            case "M":
-                temp=12;
-            break;
-
-            case "N":
-                temp=13;
-            break;
-
-            case "O":
-                temp=14;
-            break;
-
-            case "P":
-                temp=15;
-            break;
-
-            case "Q":
-                temp=16;
-            break;
-
-            case "R":
-                temp=17;
-            break;
-
-            case "S":
-                temp=18;
-            break;
-
-            case "T":
-                temp=19;
-            break;
-
-            case "U":
-                temp=20;
-            break;
-
-            case "V":
-                temp=21;
-            break;
-
-            case "W":
-                temp=22;
-            break;
-
-            case "X":
-                temp=23;
-            break;
-
-            case "Y":
-                temp=24;
-            break;
-
-            case "Z":
-                temp=25;
-            break;
-
-            default:
-                temp=-1;
-            break;
+                case "A": temp = 0; break;
+                case "B": temp = 1; break;
+                case "C": temp = 2; break;
+                case "D": temp = 3; break;
+                case "E": temp = 4; break;
+                case "F": temp = 5; break;
+                case "G": temp = 6; break;
+                case "H": temp = 7; break;
+                case "I": temp = 8; break;
+                case "J": temp = 9; break;
+                case "K": temp = 10; break;
+                case "L": temp = 11; break;
+                case "M": temp = 12; break;
+                case "N": temp = 13; break;
+                case "O": temp = 14; break;
+                case "P": temp = 15; break;
+                case "Q": temp = 16; break;
+                case "R": temp = 17; break;
+                case "S": temp = 18; break;
+                case "T": temp = 19; break;
+                case "U": temp = 20; break;
+                case "V": temp = 21; break;
+                case "W": temp = 22; break;
+                case "X": temp = 23; break;
+                case "Y": temp = 24; break;
+                case "Z": temp = 25; break;
+                default:  temp = 0; break;
+            }
         }
-    }
-    else{
-        switch (output[j]) {
-        case "0":
-            temp = 1;
-        break;
-        case "1":
-            temp = 0;
-        break;
-        case "2":
-            temp = 5;
-        break;
-        case "3":
-            temp = 7;
-        break;
-        case "4":
-            temp = 9;
-        break;
-        case "5":
-            temp = 13;
-        break;
-        case "6":
-            temp = 15; 
-        break;
-        case "7":
-            temp = 17;
-        break;
-        case "8":
-            temp = 19; 
-        break;
-        case "9":
-            temp = 21;
-        break;
 
-        case "A":
-            temp = 1;
-        break;
-        case "B":
-            temp = 0;
-        break;
-        case "C":
-            temp = 5; 
-        break;
-        case "D":
-            temp = 7; 
-        break;
-        case "E":
-            temp = 9;
-        break;
-        case "F": 
-            temp = 13; 
-        break;
-        case "G": 
-            temp = 15; 
-        break;
-        case "H": 
-            temp = 17;
-        break;
-        case "I": 
-            temp = 19; 
-        break;
-        case "J":
-            temp = 21;
-        break;
-        case "K":
-            temp = 2;
-        break;
-        case "L":
-            temp = 4;
-        break;
-        case "M":
-            temp = 18;
-        break;
-        case "N":
-            temp = 20;
-        break;
-        case "O":
-            temp = 11;
-        break;
-        case "P":
-            temp = 3;
-        break;
-        case "Q":
-            temp = 6;
-        break;
-        case "R":
-            temp = 8;
-        break;
-        case "S":
-            temp = 12;
-        break;
-        case "T":
-            temp = 14;
-        break;
-        case "U":
-            temp = 16;
-        break;
-        case "V":
-            temp = 10;
-        break;
-        case "W":
-            temp = 22;
-        break;
-        case "X":
-            temp = 25;
-        break;
-        case "Y":
-            temp = 24;
-        break;
-        case "Z":
-            temp = 23;
-        break;
-        default:
-            temp = 0; 
-        break;
-        }
+        somma += temp;
     }
 
-    somma=somma+temp;
-}
+    let resto = somma % 26;
 
-resto= parseInt(somma)%26;
-resto= parseInt(resto);
+    let output5 =
+        resto == 0 ? "A" :
+        resto == 1 ? "B" :
+        resto == 2 ? "C" :
+        resto == 3 ? "D" :
+        resto == 4 ? "E" :
+        resto == 5 ? "F" :
+        resto == 6 ? "G" :
+        resto == 7 ? "H" :
+        resto == 8 ? "I" :
+        resto == 9 ? "J" :
+        resto == 10 ? "K" :
+        resto == 11 ? "L" :
+        resto == 12 ? "M" :
+        resto == 13 ? "N" :
+        resto == 14 ? "O" :
+        resto == 15 ? "P" :
+        resto == 16 ? "Q" :
+        resto == 17 ? "R" :
+        resto == 18 ? "S" :
+        resto == 19 ? "T" :
+        resto == 20 ? "U" :
+        resto == 21 ? "V" :
+        resto == 22 ? "W" :
+        resto == 23 ? "X" :
+        resto == 24 ? "Y" :
+        "Z";
 
-output5 = resto == 0 ? "A"
-    : resto == 1 ? "B"
-    : resto == 2 ? "C"
-    : resto == 3 ? "D"
-    : resto == 4 ? "E"
-    : resto == 5 ? "F"
-    : resto == 6 ? "G"
-    : resto == 7 ? "H"
-    : resto == 8 ? "I"
-    : resto == 9 ? "J"
-    : resto == 10 ? "K"
-    : resto == 11 ? "L"
-    : resto == 12 ? "M"
-    : resto == 13 ? "N"
-    : resto == 14 ? "O"
-    : resto == 15 ? "P"
-    : resto == 16 ? "Q"
-    : resto == 17 ? "R"
-    : resto == 18 ? "S"
-    : resto == 19 ? "T"
-    : resto == 20 ? "U"
-    : resto == 21 ? "V"
-    : resto == 22 ? "W"
-    : resto == 23 ? "X"
-    : resto == 24 ? "Y"
-    : "Z";
-
-return output5;
+    return output5;
 }
